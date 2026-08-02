@@ -1,5 +1,6 @@
 namespace SpriteKind {
     export const UI = SpriteKind.create()
+    export const Follow = SpriteKind.create()
 }
 namespace StatusBarKind {
     export const RED = StatusBarKind.create()
@@ -433,6 +434,146 @@ controller.left.onEvent(ControllerButtonEvent.Released, function () {
     true
     )
 })
+function Menue_Stuff () {
+    ATTA = sprites.create(img`
+        3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 a a 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 a a 5 5 5 5 5 5 5 5 5 3 
+        3 5 b b a a 1 1 1 1 1 1 1 1 5 3 
+        3 5 b b a a 1 1 1 1 1 1 1 1 5 3 
+        3 5 5 5 a a 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 a a 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 3 2 3 3 3 2 3 3 2 3 3 3 2 3 3 
+        3 2 3 2 3 2 2 2 2 2 2 3 2 3 2 3 
+        3 2 2 2 3 3 2 3 3 2 3 3 2 2 2 3 
+        3 2 3 2 3 3 2 3 3 2 3 3 2 3 2 3 
+        `, SpriteKind.UI)
+    CALL = sprites.create(img`
+        3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 a a a a a a a 5 5 5 5 5 5 3 
+        3 5 5 3 3 4 3 3 5 5 3 3 3 5 5 3 
+        3 5 5 3 4 3 4 3 5 c c d 3 5 5 3 
+        3 5 5 5 3 3 3 5 5 2 2 d 3 3 5 3 
+        3 5 5 5 5 b 5 5 5 2 c d 5 5 5 3 
+        3 5 5 5 5 b 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 3 3 3 2 3 3 2 3 3 2 3 2 3 3 3 
+        3 3 3 2 3 3 2 3 2 3 2 3 2 3 3 3 
+        3 3 3 2 3 3 2 2 2 3 2 3 2 3 3 3 
+        3 3 3 3 2 3 2 3 2 3 2 3 2 3 3 3 
+        `, SpriteKind.UI)
+    POSS = sprites.create(img`
+        3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 3 3 3 5 5 5 5 3 3 3 5 5 3 
+        3 5 c c d 3 5 5 5 c c d 3 5 5 3 
+        3 5 2 2 d 3 3 5 5 2 2 d 3 3 5 3 
+        3 5 2 c d 5 5 5 5 2 c d 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 3 2 2 3 3 2 3 3 3 2 3 3 2 3 3 
+        3 3 2 2 3 2 3 2 3 2 3 3 2 3 3 3 
+        3 3 2 3 3 2 3 2 3 3 2 3 3 2 3 3 
+        3 3 2 3 3 3 2 3 3 2 3 3 2 3 3 3 
+        `, SpriteKind.UI)
+    ATDF = sprites.create(img`
+        3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 1 5 5 5 5 d 5 5 5 5 5 3 
+        3 5 5 5 1 5 5 5 d 5 5 5 5 5 5 3 
+        3 5 5 5 1 5 5 5 d 5 5 a a a 5 3 
+        3 5 5 5 1 5 5 5 d 5 5 a 3 a 5 3 
+        3 5 5 a a a 5 5 d 5 5 a a a 5 3 
+        3 5 5 5 b 5 5 d 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 3 2 3 3 3 2 3 3 3 2 3 2 2 3 3 
+        3 2 3 2 3 2 2 2 3 2 3 3 2 3 2 3 
+        3 2 2 2 3 3 2 3 3 2 3 3 2 3 2 3 
+        3 2 3 2 3 3 2 3 2 3 3 3 2 2 3 3 
+        `, SpriteKind.UI)
+    CUR_SPOT = 65
+    CUR_LOCATION_LR = 1
+    POSS_UP = sprites.create(img`
+        3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 d d d d d d 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 d d d d d d 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 d d 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 d d 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+        `, SpriteKind.UI)
+    POSS_DOWN = sprites.create(img`
+        3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 d d 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 d d 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 d d d d d d 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 d d d d d d 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+        `, SpriteKind.UI)
+    POSS_LEFT = sprites.create(img`
+        3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 d 5 d 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 d 5 d 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 d 5 d 5 d d 5 5 5 5 3 
+        3 5 5 5 5 d 5 d 5 d d 5 5 5 5 3 
+        3 5 5 5 5 d 5 d 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 d 5 d 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+        `, SpriteKind.UI)
+    POSS_RIGHT = sprites.create(img`
+        3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 d 5 d 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 d 5 d 5 5 5 5 3 
+        3 5 5 5 5 d d 5 d 5 d 5 5 5 5 3 
+        3 5 5 5 5 d d 5 d 5 d 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 d 5 d 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 d 5 d 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
+        3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+        `, SpriteKind.UI)
+    CUR = sprites.create(img`
+        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+        1 . . . . . . . . . . . . . . 1 
+        1 . . . . . . . . . . . . . . 1 
+        1 . . . . . . . . . . . . . . 1 
+        1 . . . . . . . . . . . . . . 1 
+        1 . . . . . . . . . . . . . . 1 
+        1 . . . . . . . . . . . . . . 1 
+        1 . . . . . . . . . . . . . . 1 
+        1 . . . . . . . . . . . . . . 1 
+        1 . . . . . . . . . . . . . . 1 
+        1 . . . . . . . . . . . . . . 1 
+        1 . . . . . . . . . . . . . . 1 
+        1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+        `, SpriteKind.UI)
+    CUR.setPosition(65, 45)
+}
 statusbars.onZero(StatusBarKind.Health, function (status) {
     game.gameOver(false)
 })
@@ -512,6 +653,98 @@ controller.right.onEvent(ControllerButtonEvent.Pressed, function () {
     true
     )
 })
+function Front_line_stuff () {
+    Front_1 = sprites.create(img`
+        f f f f f f f f f f f f f f f f 
+        f f f f f f f f f f f f f f f f 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . f f . . . . . . . 
+        . . . . . . f f f . . . . . . . 
+        . . . . . . f . f . . . . . . . 
+        . . . . . . . . f . . . . . . . 
+        . . . . . . . . f . . . . . . . 
+        . . . . . . . . f . . . . . . . 
+        . . . . . . f f f f . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        f f f f f f f f f f f f f f f f 
+        f f f f f f f f f f f f f f f f 
+        `, SpriteKind.Follow)
+    Front_2 = sprites.create(img`
+        f f f f f f f f f f f f f f f f 
+        f f f f f f f f f f f f f f f f 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . f f . . . . . . . 
+        . . . . . . f f f . . . . . . . 
+        . . . . . . f . f . . . . . . . 
+        . . . . . . . . f . . . . . . . 
+        . . . . . . . f f . . . . . . . 
+        . . . . . . f f . . . . . . . . 
+        . . . . . . f f f f . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        f f f f f f f f f f f f f f f f 
+        f f f f f f f f f f f f f f f f 
+        `, SpriteKind.Follow)
+    Front_3 = sprites.create(img`
+        f f f f f f f f f f f f f f f f 
+        f f f f f f f f f f f f f f f f 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . f f . . . . . . . 
+        . . . . . . f f f . . . . . . . 
+        . . . . . . f . f . . . . . . . 
+        . . . . . . . . f . . . . . . . 
+        . . . . . . . f f . . . . . . . 
+        . . . . . f . . f . . . . . . . 
+        . . . . . . f f f . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        f f f f f f f f f f f f f f f f 
+        f f f f f f f f f f f f f f f f 
+        `, SpriteKind.Follow)
+    Front_4 = sprites.create(img`
+        f f f f f f f f f f f f f f f f 
+        f f f f f f f f f f f f f f f f 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . f . . . f . . . . . . . 
+        . . . . f . . . f . . . . . . . 
+        . . . . . f f f f . . . . . . . 
+        . . . . . . . . f . . . . . . . 
+        . . . . . . . . f . . . . . . . 
+        . . . . . . . . f . . . . . . . 
+        . . . . . . . . f . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        f f f f f f f f f f f f f f f f 
+        f f f f f f f f f f f f f f f f 
+        `, SpriteKind.Follow)
+    Front_4 = sprites.create(img`
+        f f f f f f f f f f f f f f f f 
+        f f f f f f f f f f f f f f f f 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . f f f f . . . . . 
+        . . . . . . . f . . . . . . . . 
+        . . . . . . . f f f . . . . . . 
+        . . . . . . . . . . f . . . . . 
+        . . . . . . . . . . f . . . . . 
+        . . . . . . . f . . f . . . . . 
+        . . . . . . . . f f . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        f f f f f f f f f f f f f f f f 
+        f f f f f f f f f f f f f f f f 
+        `, SpriteKind.Follow)
+}
 sprites.onOverlap(SpriteKind.Enemy, SpriteKind.Player, function (sprite, otherSprite) {
     EVIL_JIM = sprites.create(img`
         . . . . . . . . . . . . . . . . 
@@ -699,303 +932,155 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Player, function (sprite2, other
         }
     })
 })
+function SET_THE_GAME_UP () {
+    Lord_Me = sprites.create(img`
+        . . . . . . . . . . . . . . . . 
+        . . . . . 3 3 . . . . . . . . . 
+        . . . . 3 3 d c c . . . . . . . 
+        . . . . 3 . d 2 2 . . . . . . . 
+        . . . . . . d c 2 . . . . . . . 
+        . . . . . . c c . . . . . . . . 
+        . . . . . d c c c d . . . . . . 
+        . . . . a a a c c d . . . . . . 
+        . . . a b b b a c d . . . . . . 
+        . . . a b 3 b a c d a . . . . . 
+        . . . a b b b a d b a 1 1 1 1 . 
+        . . . . a b a d d . a . . . . . 
+        . . . . . a . . d . . . . . . . 
+        . . . . . d . . d . . . . . . . 
+        . . . . . d . . d . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        `, SpriteKind.Player)
+    Lord_Me.setPosition(1000, 600)
+    statusbar = statusbars.create(18, 4, StatusBarKind.Health)
+    controller.moveSprite(Lord_Me, 100, 100)
+    statusbar.setColor(3, 2)
+    statusbar.attachToSprite(Lord_Me)
+    tiles.setCurrentTilemap(tilemap`level1`)
+    scene.cameraFollowSprite(Lord_Me)
+    HomeKnight1 = sprites.create(img`
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . 3 3 . . . . . . . . . 
+        . . . . 3 3 d c c . . . . . . . 
+        . . . . 3 . d 2 2 . . . . . . . 
+        . . . . . . d c 2 . . . . . . . 
+        . . . . . b b b c . . . . . . . 
+        . . . . . b 3 b c d . . . . . . 
+        . . . . . b b b c d b . . . . . 
+        . . . . . . d d d a b 1 1 1 . . 
+        . . . . . . d . d . b . . . . . 
+        . . . . . . d . d . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        `, SpriteKind.Player)
+    HomeKnight1.follow(Lord_Me, 80)
+    HomeKnight1.setPosition(1000, 600)
+    HomeKnight2 = sprites.create(img`
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . 3 3 . . . . . . . . . 
+        . . . . 3 3 d c c . . . . . . . 
+        . . . . 3 . d 2 2 . . . . . . . 
+        . . . . . . d c 2 . . . . . . . 
+        . . . . . b b b c . . . . . . . 
+        . . . . . b 3 b c d . . . . . . 
+        . . . . . b b b c d b . . . . . 
+        . . . . . . d d d a b 1 1 1 . . 
+        . . . . . . d . d . b . . . . . 
+        . . . . . . d . d . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        `, SpriteKind.Player)
+    HomeKnight2.setPosition(1000, 600)
+    HomeKnight3 = sprites.create(img`
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . 3 3 . . . . . . . . . 
+        . . . . 3 3 d c c . . . . . . . 
+        . . . . 3 . d 2 2 . . . . . . . 
+        . . . . . . d c 2 . . . . . . . 
+        . . . . . b b b c . . . . . . . 
+        . . . . . b 3 b c d . . . . . . 
+        . . . . . b b b c d b . . . . . 
+        . . . . . . d d d a b 1 1 1 . . 
+        . . . . . . d . d . b . . . . . 
+        . . . . . . d . d . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        `, SpriteKind.Player)
+    HomeKnight3.setPosition(1000, 600)
+    HomeKnight4 = sprites.create(img`
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . 3 3 . . . . . . . . . 
+        . . . . 3 3 d c c . . . . . . . 
+        . . . . 3 . d 2 2 . . . . . . . 
+        . . . . . . d c 2 . . . . . . . 
+        . . . . . b b b c . . . . . . . 
+        . . . . . b 3 b c d . . . . . . 
+        . . . . . b b b c d b . . . . . 
+        . . . . . . d d d a b 1 1 1 . . 
+        . . . . . . d . d . b . . . . . 
+        . . . . . . d . d . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        `, SpriteKind.Player)
+    HomeKnight4.setPosition(1000, 600)
+}
+let HomeKnight4: Sprite = null
+let HomeKnight3: Sprite = null
+let HomeKnight2: Sprite = null
+let HomeKnight1: Sprite = null
+let statusbar: StatusBarSprite = null
 let EVIL_JIM: Sprite = null
-let CUR_LOCATION_UD = 0
-let poss_true = 0
+let Front_4: Sprite = null
+let Front_3: Sprite = null
+let Front_2: Sprite = null
+let Front_1: Sprite = null
+let CUR: Sprite = null
+let ATDF: Sprite = null
+let POSS: Sprite = null
+let CALL: Sprite = null
+let ATTA: Sprite = null
 let POSS_RIGHT: Sprite = null
 let POSS_LEFT: Sprite = null
 let POSS_DOWN: Sprite = null
 let POSS_UP: Sprite = null
-let CUR_LOCATION_LR = 0
+let CUR_LOCATION_UD = 0
 let CUR_SPOT = 0
-let statusbar: StatusBarSprite = null
+let CUR_LOCATION_LR = 0
+let poss_true = 0
 let Lord_Me: Sprite = null
-Lord_Me = sprites.create(img`
-    . . . . . . . . . . . . . . . . 
-    . . . . . 3 3 . . . . . . . . . 
-    . . . . 3 3 d c c . . . . . . . 
-    . . . . 3 . d 2 2 . . . . . . . 
-    . . . . . . d c 2 . . . . . . . 
-    . . . . . . c c . . . . . . . . 
-    . . . . . d c c c d . . . . . . 
-    . . . . a a a c c d . . . . . . 
-    . . . a b b b a c d . . . . . . 
-    . . . a b 3 b a c d a . . . . . 
-    . . . a b b b a d b a 1 1 1 1 . 
-    . . . . a b a d d . a . . . . . 
-    . . . . . a . . d . . . . . . . 
-    . . . . . d . . d . . . . . . . 
-    . . . . . d . . d . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    `, SpriteKind.Player)
-Lord_Me.setPosition(1000, 600)
-statusbar = statusbars.create(18, 4, StatusBarKind.Health)
-controller.moveSprite(Lord_Me, 100, 100)
-statusbar.setColor(3, 2)
-statusbar.attachToSprite(Lord_Me)
-tiles.setCurrentTilemap(tilemap`level0`)
-scene.cameraFollowSprite(Lord_Me)
-let HomeKnight1 = sprites.create(img`
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . 3 3 . . . . . . . . . 
-    . . . . 3 3 d c c . . . . . . . 
-    . . . . 3 . d 2 2 . . . . . . . 
-    . . . . . . d c 2 . . . . . . . 
-    . . . . . b b b c . . . . . . . 
-    . . . . . b 3 b c d . . . . . . 
-    . . . . . b b b c d b . . . . . 
-    . . . . . . d d d a b 1 1 1 . . 
-    . . . . . . d . d . b . . . . . 
-    . . . . . . d . d . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    `, SpriteKind.Player)
-HomeKnight1.follow(Lord_Me, 80)
-HomeKnight1.setPosition(1000, 600)
-let HomeKnight2 = sprites.create(img`
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . 3 3 . . . . . . . . . 
-    . . . . 3 3 d c c . . . . . . . 
-    . . . . 3 . d 2 2 . . . . . . . 
-    . . . . . . d c 2 . . . . . . . 
-    . . . . . b b b c . . . . . . . 
-    . . . . . b 3 b c d . . . . . . 
-    . . . . . b b b c d b . . . . . 
-    . . . . . . d d d a b 1 1 1 . . 
-    . . . . . . d . d . b . . . . . 
-    . . . . . . d . d . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    `, SpriteKind.Player)
-HomeKnight2.setPosition(1000, 600)
-let HomeKnight3 = sprites.create(img`
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . 3 3 . . . . . . . . . 
-    . . . . 3 3 d c c . . . . . . . 
-    . . . . 3 . d 2 2 . . . . . . . 
-    . . . . . . d c 2 . . . . . . . 
-    . . . . . b b b c . . . . . . . 
-    . . . . . b 3 b c d . . . . . . 
-    . . . . . b b b c d b . . . . . 
-    . . . . . . d d d a b 1 1 1 . . 
-    . . . . . . d . d . b . . . . . 
-    . . . . . . d . d . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    `, SpriteKind.Player)
-HomeKnight3.setPosition(1000, 600)
-let HomeKnight4 = sprites.create(img`
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . 3 3 . . . . . . . . . 
-    . . . . 3 3 d c c . . . . . . . 
-    . . . . 3 . d 2 2 . . . . . . . 
-    . . . . . . d c 2 . . . . . . . 
-    . . . . . b b b c . . . . . . . 
-    . . . . . b 3 b c d . . . . . . 
-    . . . . . b b b c d b . . . . . 
-    . . . . . . d d d a b 1 1 1 . . 
-    . . . . . . d . d . b . . . . . 
-    . . . . . . d . d . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    `, SpriteKind.Player)
-HomeKnight4.setPosition(1000, 600)
-let ATTA = sprites.create(img`
-    3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 a a 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 a a 5 5 5 5 5 5 5 5 5 3 
-    3 5 b b a a 1 1 1 1 1 1 1 1 5 3 
-    3 5 b b a a 1 1 1 1 1 1 1 1 5 3 
-    3 5 5 5 a a 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 a a 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 3 2 3 3 3 2 3 3 2 3 3 3 2 3 3 
-    3 2 3 2 3 2 2 2 2 2 2 3 2 3 2 3 
-    3 2 2 2 3 3 2 3 3 2 3 3 2 2 2 3 
-    3 2 3 2 3 3 2 3 3 2 3 3 2 3 2 3 
-    `, SpriteKind.UI)
-let CALL = sprites.create(img`
-    3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 a a a a a a a 5 5 5 5 5 5 3 
-    3 5 5 3 3 4 3 3 5 5 3 3 3 5 5 3 
-    3 5 5 3 4 3 4 3 5 c c d 3 5 5 3 
-    3 5 5 5 3 3 3 5 5 2 2 d 3 3 5 3 
-    3 5 5 5 5 b 5 5 5 2 c d 5 5 5 3 
-    3 5 5 5 5 b 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 3 3 3 2 3 3 2 3 3 2 3 2 3 3 3 
-    3 3 3 2 3 3 2 3 2 3 2 3 2 3 3 3 
-    3 3 3 2 3 3 2 2 2 3 2 3 2 3 3 3 
-    3 3 3 3 2 3 2 3 2 3 2 3 2 3 3 3 
-    `, SpriteKind.UI)
-let POSS = sprites.create(img`
-    3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 3 3 3 5 5 5 5 3 3 3 5 5 3 
-    3 5 c c d 3 5 5 5 c c d 3 5 5 3 
-    3 5 2 2 d 3 3 5 5 2 2 d 3 3 5 3 
-    3 5 2 c d 5 5 5 5 2 c d 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 3 2 2 3 3 2 3 3 3 2 3 3 2 3 3 
-    3 3 2 2 3 2 3 2 3 2 3 3 2 3 3 3 
-    3 3 2 3 3 2 3 2 3 3 2 3 3 2 3 3 
-    3 3 2 3 3 3 2 3 3 2 3 3 2 3 3 3 
-    `, SpriteKind.UI)
-let ATDF = sprites.create(img`
-    3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 1 5 5 5 5 d 5 5 5 5 5 3 
-    3 5 5 5 1 5 5 5 d 5 5 5 5 5 5 3 
-    3 5 5 5 1 5 5 5 d 5 5 a a a 5 3 
-    3 5 5 5 1 5 5 5 d 5 5 a 3 a 5 3 
-    3 5 5 a a a 5 5 d 5 5 a a a 5 3 
-    3 5 5 5 b 5 5 d 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 3 2 3 3 3 2 3 3 3 2 3 2 2 3 3 
-    3 2 3 2 3 2 2 2 3 2 3 3 2 3 2 3 
-    3 2 2 2 3 3 2 3 3 2 3 3 2 3 2 3 
-    3 2 3 2 3 3 2 3 2 3 3 3 2 2 3 3 
-    `, SpriteKind.UI)
-let Spawn = sprites.create(img`
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    `, SpriteKind.UI)
-let home = sprites.create(assets.image`home`, SpriteKind.UI)
-home.follow(Spawn, 1000)
-home.fx = 0
-home.fy = 0
-Spawn.setPosition(1000, 600)
-CUR_SPOT = 65
-CUR_LOCATION_LR = 1
-POSS_UP = sprites.create(img`
-    3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 d d d d d d 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 d d d d d d 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 d d 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 d d 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
-    `, SpriteKind.UI)
-POSS_DOWN = sprites.create(img`
-    3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 d d 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 d d 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 d d d d d d 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 d d d d d d 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
-    `, SpriteKind.UI)
-POSS_LEFT = sprites.create(img`
-    3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 d 5 d 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 d 5 d 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 d 5 d 5 d d 5 5 5 5 3 
-    3 5 5 5 5 d 5 d 5 d d 5 5 5 5 3 
-    3 5 5 5 5 d 5 d 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 d 5 d 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
-    `, SpriteKind.UI)
-POSS_RIGHT = sprites.create(img`
-    3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 d 5 d 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 d 5 d 5 5 5 5 3 
-    3 5 5 5 5 d d 5 d 5 d 5 5 5 5 3 
-    3 5 5 5 5 d d 5 d 5 d 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 d 5 d 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 d 5 d 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-    3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
-    `, SpriteKind.UI)
-let CUR = sprites.create(assets.image`CUR`, SpriteKind.UI)
-CUR.setPosition(65, 45)
-let Front_1 = sprites.create(img`
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    `, SpriteKind.Player)
+SET_THE_GAME_UP()
+Menue_Stuff()
+Front_line_stuff()
+game.onUpdate(function () {
+    ATTA.setPosition(Lord_Me.x - 65, Lord_Me.y + 45)
+    CALL.setPosition(Lord_Me.x - 45, Lord_Me.y + 45)
+    POSS.setPosition(Lord_Me.x - 25, Lord_Me.y + 45)
+    ATDF.setPosition(Lord_Me.x - 5, Lord_Me.y + 45)
+    if (poss_true == 0) {
+        CUR.setPosition(Lord_Me.x - CUR_SPOT, Lord_Me.y + 45)
+    }
+    if (poss_true == 1) {
+        CUR.setPosition(Lord_Me.x - 25, Lord_Me.y + CUR_SPOT)
+    }
+})
 game.onUpdate(function () {
     if (poss_true == 1) {
         POSS_RIGHT.setPosition(Lord_Me.x - 25, Lord_Me.y + 25)
         POSS_LEFT.setPosition(Lord_Me.x - 25, Lord_Me.y + 5)
         POSS_DOWN.setPosition(Lord_Me.x - 25, Lord_Me.y + -15)
         POSS_UP.setPosition(Lord_Me.x - 25, Lord_Me.y + -35)
-    }
-})
-game.onUpdate(function () {
-    ATTA.setPosition(Lord_Me.x - 65, Lord_Me.y + 45)
-    CALL.setPosition(Lord_Me.x - 45, Lord_Me.y + 45)
-    POSS.setPosition(Lord_Me.x - 25, Lord_Me.y + 45)
-    ATDF.setPosition(Lord_Me.x - 5, Lord_Me.y + 45)
-    home.setStayInScreen(true)
-    if (poss_true == 0) {
-        CUR.setPosition(Lord_Me.x - CUR_SPOT, Lord_Me.y + 45)
-    }
-    if (poss_true == 1) {
-        CUR.setPosition(Lord_Me.x - 25, Lord_Me.y + CUR_SPOT)
     }
 })
 game.onUpdate(function () {
