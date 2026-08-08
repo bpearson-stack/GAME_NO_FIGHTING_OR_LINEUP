@@ -1,4 +1,9 @@
 {
+    "image1": {
+        "data": "hwQQAA0AAAAzMzMzMzMDAFNVVVUlIgIAU93c3DUjAgBT1dzMNTMDAFPdzNw1IgMAU9Xc3DUzAgBT3dzMNTMCAFPVzNw1IgMAU93c3DUzAwBTVVVVJSMCAFNVVVU1MwMAU9VdVSUiAgBT1b27NTMDAFPVXVU1IwIAU1VVVSUiAgAzMzMzMzMDAA==",
+        "mimeType": "image/x-mkcd-f4",
+        "displayName": "BUILD"
+    },
     "*": {
         "mimeType": "image/x-mkcd-f4",
         "dataEncoding": "base64",

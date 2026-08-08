@@ -1,6 +1,7 @@
 namespace SpriteKind {
     export const UI = SpriteKind.create()
     export const Follow = SpriteKind.create()
+    export const ME = SpriteKind.create()
 }
 namespace StatusBarKind {
     export const RED = StatusBarKind.create()
@@ -83,7 +84,7 @@ controller.up.onEvent(ControllerButtonEvent.Pressed, function () {
 })
 controller.B.onEvent(ControllerButtonEvent.Pressed, function () {
     if (poss_true == 0) {
-        if (CUR_LOCATION_LR <= 4) {
+        if (CUR_LOCATION_LR <= 3) {
             CUR_SPOT += -20
             CUR_LOCATION_LR += 1
         } else {
@@ -91,8 +92,13 @@ controller.B.onEvent(ControllerButtonEvent.Pressed, function () {
             CUR_LOCATION_LR = 1
         }
     } else if (poss_true == 1) {
-        CUR_SPOT += -20
-        CUR_LOCATION_UD += 1
+        if (CUR_LOCATION_UD <= 3) {
+            CUR_SPOT += -20
+            CUR_LOCATION_UD += 1
+        } else {
+            CUR_SPOT = 25
+            CUR_LOCATION_UD = 1
+        }
     }
 })
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
@@ -100,7 +106,7 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     	
     }
     if (CUR_LOCATION_LR == 2) {
-        game.splash("To Formation!")
+    	
     }
     if (CUR_LOCATION_LR == 3) {
         if (poss_true == 0) {
@@ -116,20 +122,44 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
             CUR_SPOT = 25
             CUR_LOCATION_LR = 3
             if (CUR_LOCATION_UD == 1) {
-            	
+                Direction = 1
             }
             if (CUR_LOCATION_UD == 2) {
-            	
+                Direction = 2
             }
             if (CUR_LOCATION_UD == 3) {
-            	
+                Direction = 3
             }
             if (CUR_LOCATION_UD == 4) {
-            	
+                Direction = 4
             }
+            HK1_USED = 0
+            HK2_USED = 0
+            HK3_USED = 0
+            HK4_USED = 0
+            HK5_USED = 0
+            Press_Call()
         }
     }
 })
+function Set_x_to_follow () {
+    if (HK1 == 1 && HK1_USED == 0) {
+        HomeKnight1.follow(Front_x, 80)
+        HK1_USED = 1
+    } else if (HK2 == 1 && HK2_USED == 0) {
+        HomeKnight2.follow(Front_x, 80)
+        HK2_USED = 1
+    } else if (HK3 == 1 && HK3_USED == 0) {
+        HomeKnight3.follow(Front_x, 80)
+        HK3_USED = 1
+    } else if (HK4 == 1 && HK4_USED == 0) {
+        HomeKnight4.follow(Front_x, 80)
+        HK4_USED = 1
+    } else if (HK5 == 1 && HK5_USED == 0) {
+        HomeKnight5.follow(Front_x, 80)
+        HK5_USED = 1
+    }
+}
 controller.down.onEvent(ControllerButtonEvent.Released, function () {
     animation.runImageAnimation(
     Lord_Me,
@@ -480,21 +510,7 @@ function Menue_Stuff () {
         3 3 2 3 3 2 3 2 3 3 2 3 3 2 3 3 
         3 3 2 3 3 3 2 3 3 2 3 3 2 3 3 3 
         `, SpriteKind.UI)
-    ATDF = sprites.create(img`
-        3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
-        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-        3 5 5 5 1 5 5 5 5 d 5 5 5 5 5 3 
-        3 5 5 5 1 5 5 5 d 5 5 5 5 5 5 3 
-        3 5 5 5 1 5 5 5 d 5 5 a a a 5 3 
-        3 5 5 5 1 5 5 5 d 5 5 a 3 a 5 3 
-        3 5 5 a a a 5 5 d 5 5 a a a 5 3 
-        3 5 5 5 b 5 5 d 5 5 5 5 5 5 5 3 
-        3 5 5 5 5 5 5 5 5 5 5 5 5 5 5 3 
-        3 3 2 3 3 3 2 3 3 3 2 3 2 2 3 3 
-        3 2 3 2 3 2 2 2 3 2 3 3 2 3 2 3 
-        3 2 2 2 3 3 2 3 3 2 3 3 2 3 2 3 
-        3 2 3 2 3 3 2 3 2 3 3 3 2 2 3 3 
-        `, SpriteKind.UI)
+    ATDF = sprites.create(assets.image`BUILD`, SpriteKind.UI)
     CUR_SPOT = 65
     CUR_LOCATION_LR = 1
     POSS_UP = sprites.create(img`
@@ -726,7 +742,7 @@ function Front_line_stuff () {
         f f f f f f f f f f f f f f f f 
         f f f f f f f f f f f f f f f f 
         `, SpriteKind.Follow)
-    Front_4 = sprites.create(img`
+    Front_5 = sprites.create(img`
         f f f f f f f f f f f f f f f f 
         f f f f f f f f f f f f f f f f 
         . . . . . . . . . . . . . . . . 
@@ -744,6 +760,23 @@ function Front_line_stuff () {
         f f f f f f f f f f f f f f f f 
         f f f f f f f f f f f f f f f f 
         `, SpriteKind.Follow)
+}
+scene.onOverlapTile(SpriteKind.ME, assets.tile`tile1`, function (sprite, location) {
+    timer.throttle("action", 100, function () {
+        Lord_Me_Healthbar.value += -1
+    })
+})
+function Press_Call () {
+    Front_x = Front_1
+    Set_x_to_follow()
+    Front_x = Front_2
+    Set_x_to_follow()
+    Front_x = Front_3
+    Set_x_to_follow()
+    Front_x = Front_4
+    Set_x_to_follow()
+    Front_x = Front_5
+    Set_x_to_follow()
 }
 sprites.onOverlap(SpriteKind.Enemy, SpriteKind.Player, function (sprite, otherSprite) {
     EVIL_JIM = sprites.create(img`
@@ -766,7 +799,7 @@ sprites.onOverlap(SpriteKind.Enemy, SpriteKind.Player, function (sprite, otherSp
         `, SpriteKind.Enemy)
     EVIL_JIM.setPosition(1000, 600)
     EVIL_JIM.follow(Lord_Me, 70)
-    statusbar.value += -1
+    Lord_Me_Healthbar.value += -1
 })
 controller.up.onEvent(ControllerButtonEvent.Released, function () {
     animation.runImageAnimation(
@@ -920,18 +953,6 @@ controller.down.onEvent(ControllerButtonEvent.Pressed, function () {
     true
     )
 })
-sprites.onOverlap(SpriteKind.Player, SpriteKind.Player, function (sprite2, otherSprite2) {
-    otherSprite2.unfollow()
-    timer.after(500, function () {
-        if (sprite2.overlapsWith(otherSprite2)) {
-            otherSprite2.unfollow()
-        } else {
-            timer.after(1, function () {
-                otherSprite2.follow(sprite2, 90)
-            })
-        }
-    })
-})
 function SET_THE_GAME_UP () {
     Lord_Me = sprites.create(img`
         . . . . . . . . . . . . . . . . 
@@ -950,12 +971,12 @@ function SET_THE_GAME_UP () {
         . . . . . d . . d . . . . . . . 
         . . . . . d . . d . . . . . . . 
         . . . . . . . . . . . . . . . . 
-        `, SpriteKind.Player)
+        `, SpriteKind.ME)
     Lord_Me.setPosition(1000, 600)
-    statusbar = statusbars.create(18, 4, StatusBarKind.Health)
+    Lord_Me_Healthbar = statusbars.create(18, 4, StatusBarKind.Health)
     controller.moveSprite(Lord_Me, 100, 100)
-    statusbar.setColor(3, 2)
-    statusbar.attachToSprite(Lord_Me)
+    Lord_Me_Healthbar.setColor(3, 2)
+    Lord_Me_Healthbar.attachToSprite(Lord_Me)
     tiles.setCurrentTilemap(tilemap`level1`)
     scene.cameraFollowSprite(Lord_Me)
     HomeKnight1 = sprites.create(img`
@@ -976,8 +997,8 @@ function SET_THE_GAME_UP () {
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
         `, SpriteKind.Player)
-    HomeKnight1.follow(Lord_Me, 80)
     HomeKnight1.setPosition(1000, 600)
+    HK1 = 1
     HomeKnight2 = sprites.create(img`
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
@@ -997,6 +1018,7 @@ function SET_THE_GAME_UP () {
         . . . . . . . . . . . . . . . . 
         `, SpriteKind.Player)
     HomeKnight2.setPosition(1000, 600)
+    HK2 = 1
     HomeKnight3 = sprites.create(img`
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
@@ -1016,6 +1038,7 @@ function SET_THE_GAME_UP () {
         . . . . . . . . . . . . . . . . 
         `, SpriteKind.Player)
     HomeKnight3.setPosition(1000, 600)
+    HK3 = 1
     HomeKnight4 = sprites.create(img`
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
@@ -1035,13 +1058,31 @@ function SET_THE_GAME_UP () {
         . . . . . . . . . . . . . . . . 
         `, SpriteKind.Player)
     HomeKnight4.setPosition(1000, 600)
+    HK4 = 1
+    HomeKnight5 = sprites.create(img`
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . 3 3 . . . . . . . . . 
+        . . . . 3 3 d c c . . . . . . . 
+        . . . . 3 . d 2 2 . . . . . . . 
+        . . . . . . d c 2 . . . . . . . 
+        . . . . . b b b c . . . . . . . 
+        . . . . . b 3 b c d . . . . . . 
+        . . . . . b b b c d b . . . . . 
+        . . . . . . d d d a b 1 1 1 . . 
+        . . . . . . d . d . b . . . . . 
+        . . . . . . d . d . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        `, SpriteKind.Player)
+    HomeKnight5.setPosition(1000, 600)
+    HK5 = 1
 }
-let HomeKnight4: Sprite = null
-let HomeKnight3: Sprite = null
-let HomeKnight2: Sprite = null
-let HomeKnight1: Sprite = null
-let statusbar: StatusBarSprite = null
 let EVIL_JIM: Sprite = null
+let Lord_Me_Healthbar: StatusBarSprite = null
+let Front_5: Sprite = null
 let Front_4: Sprite = null
 let Front_3: Sprite = null
 let Front_2: Sprite = null
@@ -1051,6 +1092,23 @@ let ATDF: Sprite = null
 let POSS: Sprite = null
 let CALL: Sprite = null
 let ATTA: Sprite = null
+let HomeKnight5: Sprite = null
+let HomeKnight4: Sprite = null
+let HomeKnight3: Sprite = null
+let HomeKnight2: Sprite = null
+let Front_x: Sprite = null
+let HomeKnight1: Sprite = null
+let HK5 = 0
+let HK4 = 0
+let HK3 = 0
+let HK2 = 0
+let HK1 = 0
+let HK5_USED = 0
+let HK4_USED = 0
+let HK3_USED = 0
+let HK2_USED = 0
+let HK1_USED = 0
+let Direction = 0
 let POSS_RIGHT: Sprite = null
 let POSS_LEFT: Sprite = null
 let POSS_DOWN: Sprite = null
@@ -1084,5 +1142,32 @@ game.onUpdate(function () {
     }
 })
 game.onUpdate(function () {
-    ATTA.setPosition(Lord_Me.x - 65, Lord_Me.y + 45)
+    if (Direction == 4) {
+        Front_1.setPosition(Lord_Me.x + 0, Lord_Me.y - 45)
+        Front_2.setPosition(Lord_Me.x + 8, Lord_Me.y - 45)
+        Front_3.setPosition(Lord_Me.x - 8, Lord_Me.y - 45)
+        Front_4.setPosition(Lord_Me.x + 16, Lord_Me.y - 45)
+        Front_5.setPosition(Lord_Me.x - 16, Lord_Me.y - 45)
+    }
+    if (Direction == 3) {
+        Front_1.setPosition(Lord_Me.x - 0, Lord_Me.y + 45)
+        Front_2.setPosition(Lord_Me.x - 8, Lord_Me.y + 45)
+        Front_3.setPosition(Lord_Me.x + 8, Lord_Me.y + 45)
+        Front_4.setPosition(Lord_Me.x - 16, Lord_Me.y + 45)
+        Front_5.setPosition(Lord_Me.x + 16, Lord_Me.y + 45)
+    }
+    if (Direction == 2) {
+        Front_1.setPosition(Lord_Me.x - 45, Lord_Me.y + 0)
+        Front_2.setPosition(Lord_Me.x - 45, Lord_Me.y + 8)
+        Front_3.setPosition(Lord_Me.x - 45, Lord_Me.y - 8)
+        Front_4.setPosition(Lord_Me.x - 45, Lord_Me.y + 16)
+        Front_5.setPosition(Lord_Me.x - 45, Lord_Me.y - 16)
+    }
+    if (Direction == 1) {
+        Front_1.setPosition(Lord_Me.x + 45, Lord_Me.y - 0)
+        Front_2.setPosition(Lord_Me.x + 45, Lord_Me.y - 8)
+        Front_3.setPosition(Lord_Me.x + 45, Lord_Me.y + 8)
+        Front_4.setPosition(Lord_Me.x + 45, Lord_Me.y - 16)
+        Front_5.setPosition(Lord_Me.x + 45, Lord_Me.y + 16)
+    }
 })
