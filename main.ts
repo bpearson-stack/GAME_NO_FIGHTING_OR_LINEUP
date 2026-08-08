@@ -5,6 +5,11 @@ namespace SpriteKind {
 }
 namespace StatusBarKind {
     export const RED = StatusBarKind.create()
+    export const HK1 = StatusBarKind.create()
+    export const HK2 = StatusBarKind.create()
+    export const HK3 = StatusBarKind.create()
+    export const HK4 = StatusBarKind.create()
+    export const HK5 = StatusBarKind.create()
 }
 controller.up.onEvent(ControllerButtonEvent.Pressed, function () {
     animation.runImageAnimation(
@@ -101,9 +106,17 @@ controller.B.onEvent(ControllerButtonEvent.Pressed, function () {
         }
     }
 })
+statusbars.onZero(StatusBarKind.HK4, function (status) {
+    sprites.destroy(HK4_Health, effects.none, 500)
+    sprites.destroy(HomeKnight4, effects.none, 5)
+    extraEffects.createSpreadEffectOnAnchor(HomeKnight4, extraEffects.createSingleColorSpreadEffectData(15, ExtraEffectPresetShape.Spark), 5)
+})
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     if (CUR_LOCATION_LR == 1) {
-    	
+        Me_Attacking = 1
+        timer.debounce("action", 20, function () {
+            Me_Attacking = 0
+        })
     }
     if (CUR_LOCATION_LR == 2) {
     	
@@ -312,6 +325,11 @@ controller.left.onEvent(ControllerButtonEvent.Pressed, function () {
     true
     )
 })
+statusbars.onZero(StatusBarKind.HK5, function (status) {
+    sprites.destroy(HK5_Health, effects.none, 500)
+    sprites.destroy(HomeKnight5, effects.none, 5)
+    extraEffects.createSpreadEffectOnAnchor(HomeKnight5, extraEffects.createSingleColorSpreadEffectData(15, ExtraEffectPresetShape.Spark), 5)
+})
 controller.right.onEvent(ControllerButtonEvent.Released, function () {
     animation.runImageAnimation(
     Lord_Me,
@@ -463,6 +481,23 @@ controller.left.onEvent(ControllerButtonEvent.Released, function () {
     500,
     true
     )
+})
+sprites.onOverlap(SpriteKind.ME, SpriteKind.Enemy, function (sprite, otherSprite) {
+    if (Me_Attacking) {
+    	
+    }
+    E1.value += -0.1
+    Lord_Me_Healthbar.value += -0.1
+})
+statusbars.onZero(StatusBarKind.EnemyHealth, function (status) {
+    sprites.destroy(E1, effects.none, 500)
+    sprites.destroy(EvilKnight1, effects.none, 5)
+    extraEffects.createSpreadEffectOnAnchor(EvilKnight1, extraEffects.createSingleColorSpreadEffectData(15, ExtraEffectPresetShape.Spark), 5)
+})
+statusbars.onZero(StatusBarKind.HK3, function (status) {
+    sprites.destroy(HK3_Health, effects.none, 500)
+    sprites.destroy(HomeKnight3, effects.none, 5)
+    extraEffects.createSpreadEffectOnAnchor(HomeKnight3, extraEffects.createSingleColorSpreadEffectData(15, ExtraEffectPresetShape.Spark), 5)
 })
 function Menue_Stuff () {
     ATTA = sprites.create(img`
@@ -778,29 +813,6 @@ function Press_Call () {
     Front_x = Front_5
     Set_x_to_follow()
 }
-sprites.onOverlap(SpriteKind.Enemy, SpriteKind.Player, function (sprite, otherSprite) {
-    EVIL_JIM = sprites.create(img`
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . f f . . . . . . . . . 
-        . . . . f f d c c . . . . . . . 
-        . . . . f . d 2 2 . . . . . . . 
-        . . . . . . d c 2 . . . . . . . 
-        . . . . . b b b c . . . . . . . 
-        . . . . . b f b c d . . . . . . 
-        . . . . . b b b c d b . . . . . 
-        . . . . . . d d d a b 1 1 1 . . 
-        . . . . . . d . d . b . . . . . 
-        . . . . . . d . d . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        `, SpriteKind.Enemy)
-    EVIL_JIM.setPosition(1000, 600)
-    EVIL_JIM.follow(Lord_Me, 70)
-    Lord_Me_Healthbar.value += -1
-})
 controller.up.onEvent(ControllerButtonEvent.Released, function () {
     animation.runImageAnimation(
     Lord_Me,
@@ -876,6 +888,11 @@ controller.up.onEvent(ControllerButtonEvent.Released, function () {
     500,
     true
     )
+})
+statusbars.onZero(StatusBarKind.HK1, function (status) {
+    sprites.destroy(HK1_Health, effects.none, 500)
+    sprites.destroy(HomeKnight1, effects.none, 5)
+    extraEffects.createSpreadEffectOnAnchor(HomeKnight1, extraEffects.createSingleColorSpreadEffectData(15, ExtraEffectPresetShape.Spark), 5)
 })
 controller.down.onEvent(ControllerButtonEvent.Pressed, function () {
     animation.runImageAnimation(
@@ -954,6 +971,7 @@ controller.down.onEvent(ControllerButtonEvent.Pressed, function () {
     )
 })
 function SET_THE_GAME_UP () {
+    Me_Attacking = 0
     Lord_Me = sprites.create(img`
         . . . . . . . . . . . . . . . . 
         . . . . . 3 3 . . . . . . . . . 
@@ -997,6 +1015,9 @@ function SET_THE_GAME_UP () {
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
         `, SpriteKind.Player)
+    HK1_Health = statusbars.create(10, 2, StatusBarKind.HK1)
+    HK1_Health.setColor(3, 2)
+    HK1_Health.attachToSprite(HomeKnight1, -4, 0)
     HomeKnight1.setPosition(1000, 600)
     HK1 = 1
     HomeKnight2 = sprites.create(img`
@@ -1017,6 +1038,9 @@ function SET_THE_GAME_UP () {
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
         `, SpriteKind.Player)
+    HK2_Health = statusbars.create(10, 2, StatusBarKind.HK2)
+    HK2_Health.setColor(3, 2)
+    HK2_Health.attachToSprite(HomeKnight2, -4, 0)
     HomeKnight2.setPosition(1000, 600)
     HK2 = 1
     HomeKnight3 = sprites.create(img`
@@ -1037,6 +1061,9 @@ function SET_THE_GAME_UP () {
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
         `, SpriteKind.Player)
+    HK3_Health = statusbars.create(10, 2, StatusBarKind.HK3)
+    HK3_Health.setColor(3, 2)
+    HK3_Health.attachToSprite(HomeKnight3, -4, 0)
     HomeKnight3.setPosition(1000, 600)
     HK3 = 1
     HomeKnight4 = sprites.create(img`
@@ -1057,6 +1084,9 @@ function SET_THE_GAME_UP () {
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
         `, SpriteKind.Player)
+    HK4_Health = statusbars.create(10, 2, StatusBarKind.HK4)
+    HK4_Health.setColor(3, 2)
+    HK4_Health.attachToSprite(HomeKnight4, -4, 0)
     HomeKnight4.setPosition(1000, 600)
     HK4 = 1
     HomeKnight5 = sprites.create(img`
@@ -1077,11 +1107,84 @@ function SET_THE_GAME_UP () {
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
         `, SpriteKind.Player)
+    HK5_Health = statusbars.create(10, 2, StatusBarKind.HK5)
+    HK5_Health.setColor(3, 2)
+    HK5_Health.attachToSprite(HomeKnight5, -4, 0)
     HomeKnight5.setPosition(1000, 600)
     HK5 = 1
+    EvilKnight1 = sprites.create(img`
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . f f . . . . . . . . . 
+        . . . . f f d c c . . . . . . . 
+        . . . . f . d 2 2 . . . . . . . 
+        . . . . . . d c 2 . . . . . . . 
+        . . . . . b b b c . . . . . . . 
+        . . . . . b f b c d . . . . . . 
+        . . . . . b b b c d b . . . . . 
+        . . . . . . d d d a b 1 1 1 . . 
+        . . . . . . d . d . b . . . . . 
+        . . . . . . d . d . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        `, SpriteKind.Enemy)
+    EvilKnight1.setPosition(137, 98)
+    EvilKnight1.follow(Lord_Me, 50)
+    E1 = statusbars.create(20, 4, StatusBarKind.EnemyHealth)
+    E1.setColor(15, 2)
+    E1.attachToSprite(EvilKnight1)
 }
-let EVIL_JIM: Sprite = null
-let Lord_Me_Healthbar: StatusBarSprite = null
+statusbars.onZero(StatusBarKind.HK2, function (status) {
+    sprites.destroy(HK2_Health, effects.none, 500)
+    sprites.destroy(HomeKnight2, effects.none, 5)
+    extraEffects.createSpreadEffectOnAnchor(HomeKnight2, extraEffects.createSingleColorSpreadEffectData(15, ExtraEffectPresetShape.Spark), 5)
+})
+sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSprite) {
+    if (sprite == HomeKnight1) {
+        E1.value += -0.1
+        HK1_Health.value += -0.1
+        otherSprite.follow(sprite)
+        timer.after(600, function () {
+            otherSprite.follow(Lord_Me, 80)
+        })
+    }
+    if (sprite == HomeKnight2) {
+        E1.value += -0.1
+        HK2_Health.value += -0.1
+        otherSprite.follow(sprite)
+        timer.after(600, function () {
+            otherSprite.follow(Lord_Me, 80)
+        })
+    }
+    if (sprite == HomeKnight3) {
+        E1.value += -0.1
+        HK3_Health.value += -0.1
+        otherSprite.follow(sprite)
+        timer.after(600, function () {
+            otherSprite.follow(Lord_Me, 80)
+        })
+    }
+    if (sprite == HomeKnight4) {
+        E1.value += -0.1
+        HK4_Health.value += -0.1
+        otherSprite.follow(sprite)
+        timer.after(600, function () {
+            otherSprite.follow(Lord_Me, 80)
+        })
+    }
+    if (sprite == HomeKnight5) {
+        E1.value += -0.1
+        HK5_Health.value += -0.1
+        otherSprite.follow(sprite, 100)
+    }
+    timer.after(600, function () {
+        otherSprite.follow(Lord_Me, 80)
+    })
+})
+let HK2_Health: StatusBarSprite = null
+let HK1_Health: StatusBarSprite = null
 let Front_5: Sprite = null
 let Front_4: Sprite = null
 let Front_3: Sprite = null
@@ -1092,8 +1195,12 @@ let ATDF: Sprite = null
 let POSS: Sprite = null
 let CALL: Sprite = null
 let ATTA: Sprite = null
+let HK3_Health: StatusBarSprite = null
+let EvilKnight1: Sprite = null
+let Lord_Me_Healthbar: StatusBarSprite = null
+let E1: StatusBarSprite = null
+let HK5_Health: StatusBarSprite = null
 let HomeKnight5: Sprite = null
-let HomeKnight4: Sprite = null
 let HomeKnight3: Sprite = null
 let HomeKnight2: Sprite = null
 let Front_x: Sprite = null
@@ -1113,6 +1220,9 @@ let POSS_RIGHT: Sprite = null
 let POSS_LEFT: Sprite = null
 let POSS_DOWN: Sprite = null
 let POSS_UP: Sprite = null
+let Me_Attacking = 0
+let HomeKnight4: Sprite = null
+let HK4_Health: StatusBarSprite = null
 let CUR_LOCATION_UD = 0
 let CUR_SPOT = 0
 let CUR_LOCATION_LR = 0
@@ -1142,8 +1252,14 @@ game.onUpdate(function () {
     }
 })
 game.onUpdate(function () {
-    timer.throttle("action", 500, function () {
-        Lord_Me_Healthbar.value += 1
+    timer.throttle("action", 100, function () {
+        Lord_Me_Healthbar.value += 0.1
+        HK1_Health.value += 0.1
+        HK2_Health.value += 0.1
+        HK3_Health.value += 0.1
+        HK4_Health.value += 0.1
+        HK5_Health.value += 0.1
+        E1.value += 0.1
     })
 })
 game.onUpdate(function () {
