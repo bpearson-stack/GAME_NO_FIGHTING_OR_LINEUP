@@ -1,0 +1,24 @@
+{
+    "name": "game_no_fighting_or_lineup-commit-82bd7653632c8ebddcd5b993e16bc5c505688d8a",
+    "dependencies": {
+        "device": "*",
+        "game_no_fighting_or_lineup": "github:bpearson-stack/game_no_fighting_or_lineup"
+    },
+    "files": [
+        "main.blocks",
+        "main.ts",
+        "README.md",
+        "assets.json"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "targetVersions": {
+        "target": "4.0.14",
+        "targetId": "arcade"
+    },
+    "supportedTargets": [
+        "arcade"
+    ],
+    "preferredEditor": "blocksprj"
+}
